@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&#127968; ¡Nos mudamos! | Inauguración de nuestro nuevo hogar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand (redondeada y cálida) + Playfair Display (elegante para títulos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Configuración de paleta cálida en Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crema: '#FAF6F0',
+                        arena: '#F0E6D8',
+                        terracota: '#C86B4B',
+                        'terracota-oscuro': '#A95336',
+                        salvia: '#7D927D',
+                        'salvia-claro': '#E5EBE5',
+                        madera: '#5A4032',
+                        'madera-suave': '#8C6D5A',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Quicksand"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animaciones suaves y transiciones entre vistas */
+        body {
+            background-color: #FAF6F0;
+            background-image: radial-gradient(#E8DEC8 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #5A4032;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .float-slow {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        /* Estilo para tarjetas de regalo seleccionadas */
+        .gift-card.selected {
+            border-color: #C86B4B;
+            background-color: #FDF3EF;
+            box-shadow: 0 8px 20px -4px rgba(200, 107, 75, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .gift-card.selected .check-badge {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .radio-card.selected {
+            border-color: #7D927D;
+            background-color: #E5EBE5;
+            box-shadow: 0 4px 12px -2px rgba(125, 146, 125, 0.25);
+        }
+    </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col justify-between antialiased selection:bg-terracota/20 selection:text-madera">
+
+    <!-- Contenedor Principal -->
+    <main class="w-full max-w-2xl mx-auto px-4 py-8 sm:py-12 flex-grow flex flex-col justify-center">
+
+        <!-- ========================================================= -->
+        <!-- VISTA 1: PORTADA / PRESENTACIÓN                           -->
+        <!-- ========================================================= -->
+        <section id="view-cover" class="fade-in bg-white/90 backdrop-blur-sm rounded-[2rem] shadow-xl shadow-madera/5 border border-arena p-6 sm:p-10 text-center relative overflow-hidden">
+            
+            <!-- Decoración sutil en las esquinas -->
+            <div class="absolute -top-12 -right-12 w-36 h-36 bg-salvia-claro rounded-full opacity-70 pointer-events-none"></div>
+            <div class="absolute -bottom-14 -left-14 w-40 h-40 bg-arena rounded-full opacity-60 pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <!-- Etiqueta superior -->
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-salvia-claro text-salvia font-semibold text-xs sm:text-sm tracking-wide uppercase mb-5">
+                    <span>🏡</span> Open House &amp; Estreno de Hogar
+                </span>
+
+                <!-- Título Principal -->
+                <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-madera leading-tight mb-4">
+                    ¡Nos mudamos!<br>
+                    <span class="text-terracota italic font-medium">Ven a estrenar nuestro nuevo hogar</span>
+                </h1>
+
+                <!-- Ilustración Central SVG Creativa (Casita, cajas de mudanza, planta y llaves) -->
+                <div class="my-6 flex justify-center">
+                    <svg class="w-64 h-48 sm:w-72 sm:h-52 float-slow" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de mudanza con cajas, llaves, planta y sofá">
+                        <!-- Fondo circular suave -->
+                        <circle cx="160" cy="115" r="88" fill="#F0E6D8" opacity="0.7"/>
+                        
+                        <!-- Suelo -->
+                        <line x1="40" y1="185" x2="280" y2="185" stroke="#8C6D5A" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Planta de interior (izquierda) -->
+                        <path d="M72 185L76 155H94L98 185H72Z" fill="#C86B4B"/>
+                        <rect x="70" y="150" width="30" height="7" rx="3" fill="#A95336"/>
+                        <!-- Hojas -->
+                        <path d="M85 150C85 130 62 124 62 110C75 110 85 122 85 142" fill="#7D927D"/>
+                        <path d="M85 150C85 125 108 118 110 102C95 102 85 118 85 138" fill="#637863"/>
+                        <path d="M85 145C85 118 75 95 85 82C95 95 85 118 85 145Z" fill="#8FA48F"/>
+
+                        <!-- Caja de mudanza grande (centro-derecha) -->
+                        <rect x="135" y="122" width="90" height="63" rx="4" fill="#D9B38C" stroke="#8C6D5A" stroke-width="2.5"/>
+                        <!-- Solapa superior abierta -->
+                        <path d="M135 122L120 104L165 104L180 122H135Z" fill="#E6CAA9" stroke="#8C6D5A" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M180 122L195 104L240 104L225 122H180Z" fill="#E6CAA9" stroke="#8C6D5A" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- Cinta de embalar -->
+                        <rect x="172" y="122" width="16" height="28" fill="#FAF6F0" opacity="0.85"/>
+                        <!-- Etiqueta -->
+                        <rect x="150" y="156" width="38" height="16" rx="2" fill="#FAF6F0"/>
+                        <line x1="156" y1="162" x2="182" y2="162" stroke="#8C6D5A" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="156" y1="167" x2="174" y2="167" stroke="#C86B4B" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- Caja pequeña apilada -->
+                        <rect x="158" y="88" width="54" height="34" rx="3" fill="#C9A077" stroke="#8C6D5A" stroke-width="2.5"/>
+                        <rect x="180" y="88" width="10" height="14" fill="#FAF6F0" opacity="0.85"/>
+                        <!-- Taza de café encima -->
+                        <path d="M196 74H212V85C212 86.6569 210.657 88 209 88H199C197.343 88 196 86.6569 196 85V74Z" fill="#FAF6F0" stroke="#8C6D5A" stroke-width="2"/>
+                        <path d="M212 77H215C216.657 77 218 78.3431 218 80C218 81.6569 216.657 83 215 83H212" stroke="#8C6D5A" stroke-width="2"/>
+                        <!-- Vapor de café -->
+                        <path d="M201 69C201 66 203 66 203 63" stroke="#C86B4B" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M207 68C207 65 209 65 209 62" stroke="#C86B4B" stroke-width="1.8" stroke-linecap="round"/>
+
+                        <!-- Llaves doradas flotando (izquierda arriba) -->
+                        <g transform="translate(105, 50) rotate(-18)">
+                            <circle cx="14" cy="14" r="10" fill="#FAF6F0" stroke="#C86B4B" stroke-width="3.5"/>
+                            <circle cx="14" cy="14" r="3" fill="#C86B4B"/>
+                            <path d="M24 14H48M40 14V22M46 14V19" stroke="#C86B4B" stroke-width="3.5" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Corazón / casita pequeña -->
+                        <path d="M242 62L258 49L274 62V78C274 79.6569 272.657 81 271 81H245C243.343 81 242 79.6569 242 78V62Z" fill="#7D927D"/>
+                        <path d="M236 63L258 45L280 63" stroke="#5A4032" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="254" y="68" width="8" height="13" rx="1" fill="#FAF6F0"/>
+                    </svg>
+                </div>
+
+                <!-- Resumen del evento (FÁCIL DE EDITAR) -->
+                <p class="text-madera-suave text-base sm:text-lg max-w-md mx-auto mb-6 leading-relaxed">
+                    Después de muchas cajas, risas y café, ¡por fin estamos instalados! Queremos celebrarlo contigo con buena comida, brindis y la mejor compañía.
+                </p>
+
+                <!-- Tarjeta con detalles rápidos del evento -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-crema rounded-2xl p-4 border border-arena mb-8 text-sm">
+                    <div class="flex flex-col items-center p-2">
+                        <span class="text-xl mb-1">📅</span>
+                        <span class="font-bold text-madera">Sábado 16 de Enero</span>
+                        <span class="text-madera-suave text-xs">Año Nuevo, Casa Nueva</span>
+                    </div>
+                    <div class="flex flex-col items-center p-2 sm:border-x border-arena">
+                        <span class="text-xl mb-1">🕒</span>
+                        <span class="font-bold text-madera">Desde las 4:00 PM</span>
+                        <span class="text-madera-suave text-xs">Tarde de brindis y picoteo</span>
+                    </div>
+                    <div class="flex flex-col items-center p-2">
+                        <span class="text-xl mb-1">📍</span>
+                        <span class="font-bold text-madera">Apto 502, Torre B</span>
+                        <span class="text-madera-suave text-xs">Calle Ejemplo #12-34</span>
+                    </div>
+                </div>
+
+                <!-- Botón Principal Llamativo -->
+                <button id="btn-go-rsvp" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-terracota hover:bg-terracota-oscuro active:scale-[0.98] text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-terracota/30 transition-all duration-200 cursor-pointer">
+                    <span>Confirmar asistencia y elegir regalo</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ========================================================= -->
+        <!-- VISTA 2: FORMULARIO DE REGISTRO Y SELECCIÓN DE REGALOS    -->
+        <!-- ========================================================= -->
+        <section id="view-rsvp" class="hidden fade-in bg-white/95 backdrop-blur-sm rounded-[2rem] shadow-xl shadow-madera/5 border border-arena p-6 sm:p-10">
+            
+            <!-- Botón para volver a la portada -->
+            <button id="btn-back-cover" type="button" class="inline-flex items-center gap-2 text-madera-suave hover:text-terracota font-semibold text-sm mb-6 transition-colors cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Volver a la invitación
+            </button>
+
+            <div class="mb-7">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-madera mb-2">¡Qué alegría contar contigo!</h2>
+                <p class="text-madera-suave text-sm sm:text-base">
+                    Completa tus datos para confirmar tu lugar y, si deseas traernos un detalle para el apto, puedes elegirlo aquí.
+                </p>
+            </div>
+
+            <!-- Banner discreto cuando está en modo demostración -->
+            <div id="demo-badge" class="hidden mb-6 bg-arena/60 border border-arena rounded-xl px-4 py-2.5 text-xs text-madera-suave flex items-center gap-2">
+                <span>💡</span>
+                <span><strong>Modo demostración:</strong> Pega tu URL de Google Apps Script en el código para conectar con Google Sheets.</span>
+            </div>
+
+            <form id="rsvp-form" class="space-y-6" novalidate>
+                <!-- Nombre completo -->
+                <div>
+                    <label for="input-name" class="block text-sm font-bold text-madera mb-2">
+                        Nombre completo <span class="text-terracota">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="input-name" 
+                        name="name" 
+                        required
+                        placeholder="Ej. María Gómez"
+                        class="w-full px-4 py-3.5 rounded-xl border-2 border-arena bg-crema/40 focus:bg-white focus:border-terracota focus:outline-none transition-colors text-madera placeholder:text-madera-suave/60"
+                    >
+                    <p id="error-name" class="hidden text-xs text-terracota font-semibold mt-1.5">Por favor, dinos tu nombre completo.</p>
+                </div>
+
+                <!-- ¿Asistirás? (Opciones visuales) -->
+                <div>
+                    <span class="block text-sm font-bold text-madera mb-2">
+                        ¿Nos acompañas ese día? <span class="text-terracota">*</span>
+                    </span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="radio-card selected flex items-center gap-3 p-4 rounded-xl border-2 border-arena cursor-pointer transition-all hover:border-salvia">
+                            <input type="radio" name="attendance" value="Sí" checked class="sr-only">
+                            <span class="text-2xl">🥂</span>
+                            <div>
+                                <div class="font-bold text-madera text-sm sm:text-base">¡Sí, ahí estaré!</div>
+                                <div class="text-xs text-madera-suave">No me lo pierdo</div>
+                            </div>
+                        </label>
+
+                        <label class="radio-card flex items-center gap-3 p-4 rounded-xl border-2 border-arena cursor-pointer transition-all hover:border-terracota/50">
+                            <input type="radio" name="attendance" value="No" class="sr-only">
+                            <span class="text-2xl">💌</span>
+                            <div>
+                                <div class="font-bold text-madera text-sm sm:text-base">No podré asistir</div>
+                                <div class="text-xs text-madera-suave">Pero les envío mis mejores deseos</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Número de acompañantes (se muestra solo si asiste) -->
+                <div id="guests-container" class="transition-all">
+                    <label for="input-guests" class="block text-sm font-bold text-madera mb-2">
+                        ¿Vienes con alguien más? (Número de acompañantes)
+                    </label>
+                    <select id="input-guests" name="guests" class="w-full px-4 py-3.5 rounded-xl border-2 border-arena bg-crema/40 focus:bg-white focus:border-terracota focus:outline-none transition-colors text-madera font-medium">
+                        <option value="0">0 acompañantes (Solo yo)</option>
+                        <option value="1">1 acompañante</option>
+                        <option value="2">2 acompañantes</option>
+                        <option value="3">3 acompañantes</option>
+                    </select>
+                </div>
+
+                <!-- Sección Interactiva de Lista de Regalos (Cargada desde Google Sheets) -->
+                <div id="gifts-section" class="pt-4 border-t border-arena">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-2">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-madera flex items-center gap-2">
+                                <span>🎁</span> Lista de regalos
+                            </h3>
+                            <p class="text-xs sm:text-sm text-madera-suave">
+                                Opcional: elige un detalle disponible para nuestro nuevo espacio. Los reservados ya fueron elegidos.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 self-start sm:self-auto">
+                            <button type="button" id="btn-refresh-gifts" class="text-xs font-bold text-salvia hover:text-madera transition-colors cursor-pointer" title="Actualizar disponibilidad">
+                                ↻ Actualizar
+                            </button>
+                            <span id="selected-gifts-count" class="text-xs font-bold text-terracota bg-terracota/10 px-3 py-1 rounded-full">
+                                Sin regalo
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Cuadrícula de regalos generada dinámicamente desde Google Sheets -->
+                    <div id="gifts-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <p class="col-span-full text-center text-sm text-madera-suave py-6 bg-crema/50 rounded-2xl border border-dashed border-arena">
+                            Cargando regalos disponibles desde Google Sheets...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mensaje o buenos deseos -->
+                <div>
+                    <label for="input-message" class="block text-sm font-bold text-madera mb-2">
+                        Mensaje o buenos deseos <span class="text-madera-suave font-normal">(opcional)</span>
+                    </label>
+                    <textarea 
+                        id="input-message" 
+                        name="message" 
+                        rows="3"
+                        placeholder="Déjanos una nota linda, una recomendación para el barrio o si tienes alguna restricción alimentaria..."
+                        class="w-full px-4 py-3 rounded-xl border-2 border-arena bg-crema/40 focus:bg-white focus:border-terracota focus:outline-none transition-colors text-madera placeholder:text-madera-suave/60 resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- Mensaje de error general -->
+                <div id="form-error-box" class="hidden bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl p-3.5"></div>
+
+                <!-- Botón de Enviar Confirmación -->
+                <button id="btn-submit" type="submit" class="w-full flex items-center justify-center gap-3 bg-terracota hover:bg-terracota-oscuro active:scale-[0.98] disabled:opacity-70 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-terracota/25 transition-all duration-200 cursor-pointer">
+                    <span id="submit-text">Enviar confirmación</span>
+                    <svg id="submit-spinner" class="hidden animate-spin w-5 h-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                    </svg>
+                </button>
+            </form>
+        </section>
+
+
+        <!-- ========================================================= -->
+        <!-- VISTA 3: PANTALLA DE ÉXITO / AGRADECIMIENTO               -->
+        <!-- ========================================================= -->
+        <section id="view-success" class="hidden fade-in bg-white/95 backdrop-blur-sm rounded-[2rem] shadow-xl shadow-madera/5 border border-arena p-8 sm:p-10 text-center">
+            <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-salvia-claro flex items-center justify-center text-4xl">
+                🎉
+            </div>
+
+            <h2 class="font-serif text-3xl font-bold text-madera mb-2">¡Gracias por confirmar!</h2>
+            <p id="success-subtitle" class="text-madera-suave mb-6 max-w-md mx-auto">
+                Hemos guardado tu respuesta en nuestro registro. ¡Nos hace muchísima ilusión compartir este nuevo comienzo contigo!
+            </p>
+
+            <!-- Resumen de la confirmación -->
+            <div class="bg-crema rounded-2xl border border-arena p-5 text-left max-w-md mx-auto mb-8 space-y-3 text-sm">
+                <div class="flex justify-between gap-2 border-b border-arena pb-2">
+                    <span class="text-madera-suave font-semibold">Invitado:</span>
+                    <span id="summary-name" class="font-bold text-madera text-right"></span>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-arena pb-2">
+                    <span class="text-madera-suave font-semibold">Asistencia:</span>
+                    <span id="summary-attendance" class="font-bold text-salvia text-right"></span>
+                </div>
+                <div id="summary-guests-row" class="flex justify-between gap-2 border-b border-arena pb-2">
+                    <span class="text-madera-suave font-semibold">Acompañantes:</span>
+                    <span id="summary-guests" class="font-bold text-madera text-right"></span>
+                </div>
+                <div id="summary-gifts-row" class="flex justify-between gap-2">
+                    <span class="text-madera-suave font-semibold">Regalo:</span>
+                    <span id="summary-gifts" class="font-bold text-terracota text-right"></span>
+                </div>
+            </div>
+
+            <button id="btn-back-home" type="button" class="inline-flex items-center justify-center gap-2 bg-arena hover:bg-madera hover:text-white text-madera font-bold px-6 py-3 rounded-xl transition-colors cursor-pointer text-sm">
+                Volver al inicio
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="text-center py-6 px-4 text-xs text-madera-suave/80">
+        Hecho con cariño para estrenar nuestro nuevo hogar 🏡✨
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- LÓGICA DE LA APLICACIÓN E INTEGRACIÓN CON GOOGLE SHEETS   -->
+    <!-- ========================================================= -->
+    <script>
+        /*
+         * URL de tu aplicación web de Google Apps Script
+         */
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxug_5yqNSmgTl_1QRSq04WnIsX3eAxTFO6b2ouynaAq8Q3P2e00vAoH4vMbqPH5J9z6w/exec";
+
+        // Estado del regalo seleccionado (id y nombre)
+        let selectedGift = { id: '', nombre: '' };
+
+        // Referencias a elementos del DOM
+        const viewCover = document.getElementById('view-cover');
+        const viewRsvp = document.getElementById('view-rsvp');
+        const viewSuccess = document.getElementById('view-success');
+        const demoBadge = document.getElementById('demo-badge');
+        const giftsGrid = document.getElementById('gifts-grid');
+        const selectedCountEl = document.getElementById('selected-gifts-count');
+        const form = document.getElementById('rsvp-form');
+        const guestsContainer = document.getElementById('guests-container');
+
+        if (!GOOGLE_SCRIPT_URL.trim()) {
+            demoBadge.classList.remove('hidden');
+        }
+
+        // Cambiar de vista con transición suave
+        function showView(viewToShow) {
+            [viewCover, viewRsvp, viewSuccess].forEach(el => el.classList.add('hidden'));
+            viewToShow.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navegación entre vistas
+        document.getElementById('btn-go-rsvp').addEventListener('click', () => {
+            showView(viewRsvp);
+            cargarRegalos();
+        });
+        document.getElementById('btn-back-cover').addEventListener('click', () => showView(viewCover));
+        document.getElementById('btn-refresh-gifts').addEventListener('click', cargarRegalos);
+        document.getElementById('btn-back-home').addEventListener('click', () => {
+            form.reset();
+            selectedGift = { id: '', nombre: '' };
+            updateGiftsUI();
+            updateRadioCards();
+            showView(viewCover);
+        });
+
+        // 1. Cargar regalos dinámicamente desde Google Sheets (doGet)
+        async function cargarRegalos() {
+            if (!GOOGLE_SCRIPT_URL.trim()) return;
+
+            giftsGrid.innerHTML = `
+                <p class="col-span-full text-center text-sm text-madera-suave py-6 bg-crema/50 rounded-2xl border border-dashed border-arena">
+                    Actualizando lista de regalos...
+                </p>
+            `;
+
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL);
+                const data = await res.json();
+
+                if (!data.ok || !Array.isArray(data.regalos)) {
+                    throw new Error('Respuesta inválida del servidor.');
+                }
+
+                if (data.regalos.length === 0) {
+                    giftsGrid.innerHTML = `
+                        <p class="col-span-full text-center text-sm text-madera-suave py-6 bg-crema/50 rounded-2xl border border-dashed border-arena">
+                            No hay regalos registrados todavía en la hoja.
+                        </p>
+                    `;
+                    return;
+                }
+
+                giftsGrid.innerHTML = data.regalos.map(regalo => {
+                    const disponible = String(regalo.estado || '').trim().toLowerCase() === 'disponible';
+                    const isSelected = String(selectedGift.id) === String(regalo.id) && disponible;
+                    const escapedName = String(regalo.nombre).replace(/"/g, '&quot;');
+                    const escapedCat = String(regalo.categoria || 'Hogar').replace(/"/g, '&quot;');
+
+                    return `
+                        <button
+                            type="button"
+                            data-id="${regalo.id}"
+                            data-name="${escapedName}"
+                            ${disponible ? '' : 'disabled'}
+                            class="gift-card ${isSelected ? 'selected' : ''} relative flex items-center justify-between text-left p-4 rounded-2xl border-2 transition-all duration-200 ${
+                                disponible
+                                    ? 'border-arena bg-crema/40 hover:border-terracota/60 cursor-pointer'
+                                    : 'border-arena/60 bg-arena/30 opacity-60 cursor-not-allowed'
+                            }"
+                        >
+                            <div class="pr-2">
+                                <div class="text-sm font-bold leading-snug ${disponible ? 'text-madera' : 'line-through text-madera-suave'}">
+                                    ${escapedName}
+                                </div>
+                                <div class="text-xs text-madera-suave mt-0.5">${escapedCat}</div>
+                            </div>
+                            <div class="flex flex-col items-end gap-1.5 shrink-0">
+                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                                    disponible
+                                        ? 'bg-salvia-claro text-salvia'
+                                        : 'bg-arena text-madera-suave'
+                                }">
+                                    ${disponible ? 'Disponible' : 'Reservado'}
+                                </span>
+                                ${disponible ? `
+                                    <span class="check-badge w-5 h-5 rounded-full bg-terracota text-white flex items-center justify-center text-[10px] font-bold opacity-0 scale-50 transition-all">
+                                        ✓
+                                    </span>
+                                ` : ''}
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                // Si el regalo previamente seleccionado ya fue reservado, limpiar selección
+                if (selectedGift.id) {
+                    const stillAvailable = data.regalos.some(
+                        r => String(r.id) === String(selectedGift.id) &&
+                             String(r.estado || '').trim().toLowerCase() === 'disponible'
+                    );
+                    if (!stillAvailable) {
+                        selectedGift = { id: '', nombre: '' };
+                    }
+                }
+
+                // Eventos de clic en las tarjetas disponibles
+                giftsGrid.querySelectorAll('.gift-card:not([disabled])').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const id = card.dataset.id;
+                        const nombre = card.dataset.name;
+                        if (String(selectedGift.id) === String(id)) {
+                            selectedGift = { id: '', nombre: '' };
+                        } else {
+                            selectedGift = { id, nombre };
+                        }
+                        updateGiftsUI();
+                    });
+                });
+
+                updateGiftsUI();
+
+            } catch (err) {
+                giftsGrid.innerHTML = `
+                    <p class="col-span-full text-center text-sm text-terracota py-5 bg-red-50 rounded-2xl border border-red-200">
+                        No se pudo cargar la lista de regalos. Verifica tu conexión o que la URL de Apps Script esté activa para "Cualquier usuario".
+                    </p>
+                `;
+            }
+        }
+
+        function updateGiftsUI() {
+            giftsGrid.querySelectorAll('.gift-card').forEach(card => {
+                if (selectedGift.id && String(card.dataset.id) === String(selectedGift.id)) {
+                    card.classList.add('selected');
+                } else {
+                    card.classList.remove('selected');
+                }
+            });
+            selectedCountEl.textContent = selectedGift.id ? '1 seleccionado' : 'Sin regalo';
+        }
+
+        // Actualizar estilo visual de las tarjetas de asistencia
+        function updateRadioCards() {
+            const radios = document.querySelectorAll('input[name="attendance"]');
+            let isAttending = true;
+
+            radios.forEach(radio => {
+                const label = radio.closest('.radio-card');
+                if (radio.checked) {
+                    label.classList.add('selected');
+                    if (radio.value === 'No') {
+                        isAttending = false;
+                    }
+                } else {
+                    label.classList.remove('selected');
+                }
+            });
+
+            if (isAttending) {
+                guestsContainer.classList.remove('hidden');
+            } else {
+                guestsContainer.classList.add('hidden');
+            }
+        }
+
+        document.querySelectorAll('input[name="attendance"]').forEach(radio => {
+            radio.addEventListener('change', updateRadioCards);
+        });
+
+        // 2. Envío del formulario y actualización en Google Sheets (doPost)
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const nameInput = document.getElementById('input-name');
+            const errorName = document.getElementById('error-name');
+            const errorBox = document.getElementById('form-error-box');
+            const submitBtn = document.getElementById('btn-submit');
+            const submitText = document.getElementById('submit-text');
+            const submitSpinner = document.getElementById('submit-spinner');
+
+            errorName.classList.add('hidden');
+            errorBox.classList.add('hidden');
+
+            const nombre = nameInput.value.trim();
+            if (!nombre) {
+                errorName.classList.remove('hidden');
+                nameInput.focus();
+                return;
+            }
+
+            const asistencia = document.querySelector('input[name="attendance"]:checked').value;
+            const isAttending = asistencia === 'Sí';
+            const acompanantes = isAttending ? document.getElementById('input-guests').value : '0';
+            const mensaje = document.getElementById('input-message').value.trim();
+
+            const payload = {
+                nombre,
+                asistencia,
+                acompanantes,
+                regaloId: selectedGift.id,
+                mensaje
+            };
+
+            // Estado de carga
+            submitBtn.disabled = true;
+            submitText.textContent = 'Enviando...';
+            submitSpinner.classList.remove('hidden');
+
+            try {
+                // Usamos text/plain para evitar bloqueos CORS y poder leer la respuesta JSON
+                const res = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+
+                if (!data.ok) {
+                    errorBox.textContent = data.error || 'No se pudo guardar tu confirmación. Intenta de nuevo.';
+                    errorBox.classList.remove('hidden');
+                    cargarRegalos(); // Actualizar lista por si otro invitado tomó el regalo
+                    return;
+                }
+
+                // Llenar resumen en la pantalla de éxito
+                document.getElementById('summary-name').textContent = nombre;
+                document.getElementById('summary-attendance').textContent = isAttending ? '¡Sí, ahí estaré!' : 'No podré asistir';
+
+                const guestsRow = document.getElementById('summary-guests-row');
+                if (isAttending) {
+                    guestsRow.classList.remove('hidden');
+                    document.getElementById('summary-guests').textContent = acompanantes === '0' ? 'Ninguno (Solo yo)' : acompanantes;
+                } else {
+                    guestsRow.classList.add('hidden');
+                }
+
+                document.getElementById('summary-gifts').textContent = data.regalo || selectedGift.nombre || 'Sin regalo';
+
+                // Actualizar la lista en segundo plano para que refleje el estado "Reservado"
+                selectedGift = { id: '', nombre: '' };
+                cargarRegalos();
+
+                showView(viewSuccess);
+            } catch (err) {
+                errorBox.textContent = 'Hubo un problema de conexión al enviar tu confirmación. Por favor, intenta de nuevo.';
+                errorBox.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitText.textContent = 'Enviar confirmación';
+                submitSpinner.classList.add('hidden');
+            }
+        });
+
+        // Cargar regalos al iniciar la página
+        document.addEventListener('DOMContentLoaded', cargarRegalos);
+    </script>
+</body>
+</html>
